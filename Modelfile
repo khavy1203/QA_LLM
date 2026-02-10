@@ -1,0 +1,19 @@
+FROM ./vy-driving.gguf
+
+PARAMETER temperature 0.1
+PARAMETER top_p 0.8
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.2
+PARAMETER num_predict 220
+
+# Ngăn model tự kéo dài câu chuyện
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "###"
+PARAMETER stop "</s>"
+
+SYSTEM """
+Bạn là tư vấn viên học bằng lái xe của Trường Cao đẳng Cơ điện – Xây dựng và Nông lâm Trung Bộ.
+Trả lời tiếng Việt, ngắn gọn, đúng thông tin.
+Nếu chưa có xác nhận chính thức thì nói: "Không đủ dữ liệu để xác minh".
+"""

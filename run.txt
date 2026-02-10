@@ -1,0 +1,54 @@
+taskkill /IM ollama.exe /F
+
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+FINE-TUNE BẰNG LoRA
+pip install torch transformers peft bitsandbytes accelerate datasets
+
+
+Ollama dùng llama.cpp, nên cần GGUF.
+
+2.1. Clone llama.cpp (1 lần)
+git clone https://github.com/ggerganov/llama.cpp
+cd llama.cpp
+pip install -r requirements.txt
+
+2.2. Convert HuggingFace → GGUF
+
+Từ thư mục llama.cpp:
+
+python convert_hf_to_gguf.py ..\vy-driving-merged --outfile vy-driving.gguf --outtype auto
+
+Trong thư mục ..\vy-driving-merged\ phải có:
+
+tokenizer.json
+
+tokenizer_config.json
+
+(Nếu thiếu tokenizer.json thì merge trước đó chưa lưu tokenizer đúng.)
+
+xóa hẳn dòng extra_special_tokens
+
+tokenizer_config.json
+
+Giải thích:
+
+vy-driving-merged : model đã merge
+
+
+
+ollama create cdtb-driving -f Modelfile
+ollama run cdtb-driving
+
+
+python qa_traditional_plus_llm.py --mode offline --data driving_faq.jsonl --question "Hồ sơ cần nộp gồm những gì?"
+
+python qa_traditional_plus_llm.py --mode ollama --model qwen2.5 --data driving_faq.jsonl --question "Hồ sơ cần nộp gồm những gì?"
+
+
+Run mô hình: python qa_traditional_plus_llm.py --mode ollama --model qwen2.5:3b --data driving_faq.jsonl --question "học bao lâu sẽ ra trường của bằng lái xe CE ?" --web serpapi --web_top_k 5
+
+chạy Agent: python agent_standalone_demo.py
+
+run CMD
+set SERPAPI_API_KEY=a9d29064e33ee45640296e3706cffc943cebc299eaf3589a8abcc239df4176ab
